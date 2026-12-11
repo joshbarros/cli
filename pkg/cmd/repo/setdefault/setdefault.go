@@ -193,6 +193,11 @@ func setDefaultRun(opts *SetDefaultOptions) error {
 			}
 		}
 		if selectedRepo == nil {
+			if remote, _ := resolvedRemotes.RemoteForRepo(opts.Repo); remote != nil {
+				selectedRepo = remote.Repo
+			}
+		}
+		if selectedRepo == nil {
 			return fmt.Errorf("%s does not correspond to any git remotes", ghrepo.FullName(opts.Repo))
 		}
 	}
